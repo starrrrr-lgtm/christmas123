@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081b2c"><meta name="description" content="沿螺旋点亮一棵渐变星河圣诞树，为你送上漫天星尘与祝福。"><title>送你一棵星河圣诞树</title><style>
+:root{color-scheme:dark;--ink:#f6eeed;--muted:#b2adb8;--accent:#f1c2d8}
+*{box-sizing:border-box}body{margin:0;background:#050911;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft Yahei",sans-serif;overflow:hidden}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f3c6da;outline-offset:5px}button{touch-action:manipulation}button:disabled{cursor:wait}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}main{position:relative;height:100svh;min-height:500px;pointer-events:none}.top{position:absolute;top:max(26px,env(safe-area-inset-top));left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between;pointer-events:auto}.brand{font-family:Georgia,serif;font-size:17px;letter-spacing:2px}.brand span{color:var(--accent);margin-right:10px}.audio{border:1px solid #ffffff24;border-radius:50%;width:44px;height:44px;background:#ffffff06;display:grid;place-items:center}.audio svg{width:20px;height:20px}.audio[aria-pressed=true]{background:#e4b7ce22;border-color:#e4b7ce77}.heading{position:absolute;top:13%;width:100%;text-align:center;padding:0 24px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:5px;margin:0 0 8px}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-2px;font-size:clamp(40px,6vw,68px);line-height:1.15;margin:0;text-shadow:0 0 36px #eeb4cc2b}.subtitle{color:#c4bac8;font-size:14px;letter-spacing:3px;margin:12px 0}.bottom{position:absolute;bottom:max(25px,env(safe-area-inset-bottom));width:100%;text-align:center;padding:0 20px}.greeting{margin:0 0 20px;white-space:pre-line;font-size:16px;letter-spacing:2px;color:#e6d9e4;text-shadow:0 2px 12px #000}.tools{display:flex;gap:12px;justify-content:center;align-items:center;pointer-events:auto}.pill{background:#1116239c;backdrop-filter:blur(16px);border:1px solid #ffffff22;padding:10px 20px;border-radius:30px;font-size:14px;letter-spacing:1px;transition:background .2s,transform .2s}.pill:hover{background:#ffffff19;transform:translateY(-2px)}.primary{background:#edc5d7;color:#291b27;border-color:#edc5d7}.primary:hover{background:#f9deea}.colors{display:flex;gap:10px;align-items:center;margin-right:4px}.swatch{height:24px;width:24px;border:0;border-radius:50%;position:relative;background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent)}.swatch[aria-pressed=true]:after{content:"";position:absolute;inset:-4px;border:1px solid #ffffffa0;border-radius:50%}.hint{font-size:12px;color:#888595;letter-spacing:2px;margin:18px 0 0}.side{position:absolute;right:5vw;top:52%;writing-mode:vertical-rl;font-size:12px;letter-spacing:4px;color:#8b8494}.toast{position:fixed;left:50%;bottom:180px;transform:translate(-50%,15px);padding:10px 20px;max-width:90%;border:1px solid #ffffff25;background:#191827ed;border-radius:24px;opacity:0;pointer-events:none;transition:.3s;font-size:14px;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{color:var(--ink);background:#121522;border:1px solid #ffffff26;border-radius:24px;padding:30px;width:min(420px,calc(100% - 36px));box-shadow:0 20px 100px #0009}dialog::backdrop{background:#03050ac9;backdrop-filter:blur(8px)}dialog h2{font-family:Georgia,"Microsoft Yahei",serif;font-size:25px;font-weight:400;margin:0 0 8px}dialog p{color:var(--muted);font-size:14px;margin:0 0 22px}label{display:block;font-size:14px;margin-top:16px;color:#d1c7d2}input,textarea{display:block;width:100%;margin-top:8px;background:#ffffff06;border:1px solid #ffffff26;color:white;border-radius:10px;padding:10px 12px;resize:vertical}textarea{min-height:92px}dialog .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.close{position:absolute;right:18px;top:15px;background:none;border:none;font-size:24px;color:var(--muted)}
+@media(max-width:600px){.top{top:max(20px,env(safe-area-inset-top));left:22px;right:22px}.brand{font-size:14px}.heading{top:13%}.eyebrow{font-size:11px;letter-spacing:4px}.subtitle{font-size:13px;letter-spacing:2px}.side{display:none}.bottom{bottom:max(24px,env(safe-area-inset-bottom))}.greeting{font-size:14px;letter-spacing:1px;margin-bottom:22px}.tools{gap:10px}.pill{padding:10px 15px;font-size:13px}.colors{gap:9px;margin-right:6px}.swatch{height:20px;width:20px}.hint{font-size:11px;margin-top:18px}}@media(max-height:650px){.heading{top:12%}h1{font-size:38px}.subtitle{margin-top:5px}.bottom{bottom:14px}.greeting{margin-bottom:12px}.hint{margin-top:10px}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.heading{top:37%;left:6%;width:32%;text-align:left;padding:0;max-width:440px}.eyebrow{font-size:12px;letter-spacing:3px}h1{font-size:clamp(42px,5.1vw,78px);letter-spacing:-2px;line-height:1.08;white-space:pre-line;overflow-wrap:anywhere}.subtitle{font-size:15px;letter-spacing:2px;margin-top:24px;white-space:pre-line}.greeting{font-size:22px;letter-spacing:4px;line-height:1.8;text-align:left;margin-top:32px}.bottom .greeting{display:none}.top{gap:20px}.brand{max-width:70%;overflow-wrap:anywhere}.side{max-height:65%;top:28%;overflow-wrap:anywhere}.bottom{bottom:max(26px,env(safe-area-inset-bottom))}.tools{flex-wrap:wrap;gap:12px}.hint{color:#aaa9b8;font-size:13px}.pill{font-size:14px}.primary{background:#d9e9ed;color:#1c2938;border-color:#d9e9ed}.colors{gap:11px}.swatch{width:22px;height:22px}.editor-head{position:sticky;top:-30px;background:#121522;z-index:1;padding:0 0 12px}dialog{max-height:85svh;width:min(560px,calc(100% - 32px));overflow-y:auto}dialog .close{position:sticky;float:right;top:0;right:0;z-index:2}.editor-head p{margin-bottom:0}#fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}#fields label:nth-child(5){grid-column:1/-1}#fields input{font-size:14px}dialog .actions{flex-wrap:wrap}textarea{min-height:100px}.greeting:empty,.subtitle:empty,.side:empty{display:none}
+@media(max-width:759px){.heading{left:6%;top:12%;width:88%;max-width:none;text-align:center}.eyebrow{font-size:11px}.heading h1{font-size:clamp(34px,9vw,54px);letter-spacing:-1px}.subtitle{font-size:14px;margin-top:13px;letter-spacing:1px}.heading .greeting{position:fixed;left:20px;right:20px;bottom:154px;margin:0;text-align:center;font-size:16px;letter-spacing:2px;line-height:1.6}.side{display:none}.tools{gap:8px;max-width:95%;margin:auto}.colors{width:100%;justify-content:center;gap:15px;margin:0 0 9px}.pill{font-size:13px;padding:8px 14px;max-width:31%;white-space:normal;overflow-wrap:anywhere}.brand{font-size:12px;letter-spacing:1px}.top{left:24px;right:24px}.hint{font-size:11px;letter-spacing:1px;margin-top:14px}.bottom{bottom:max(22px,env(safe-area-inset-bottom))}#fields{grid-template-columns:1fr}#fields label:nth-child(5){grid-column:auto}}
+@media(max-height:650px) and (min-width:760px){.heading{top:28%}.greeting{margin-top:12px;font-size:18px}.subtitle{margin-top:14px}}@media(max-height:700px) and (max-width:759px){.heading{top:11%}.eyebrow{display:none}.heading h1{font-size:31px}.heading .greeting{bottom:145px;font-size:14px}.hint{margin-top:9px}.bottom{bottom:12px}}
+</style></head><body><canvas id="scene" aria-label="俯视视角的渐变圣诞树，沿锥形螺旋自下而上绘制，伴随发光星尘"></canvas>
+<main><header class="top"><div class="brand"><span>✧</span><span data-text="brand"></span></div><button class="audio" id="music" aria-label="播放音乐" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button></header>
+<section class="heading"><p class="eyebrow" data-text="eyebrow"></p><h1 data-text="title"></h1><p class="subtitle" data-text="subtitle"></p><p class="greeting" data-text="greeting"></p></section><div class="side" data-text="side"></div>
+<footer class="bottom"><div class="tools"><div class="colors" role="group" aria-label="渐变配色"><button class="swatch" style="--c:#e9b9e1;background:linear-gradient(145deg,#efffff,#90c8ff)" data-theme="dream" aria-label="冰蓝银白渐变" aria-pressed="true"></button><button class="swatch" style="--c:#b9d8d9;background:linear-gradient(145deg,#baf5d1,#b597f1)" data-theme="aurora" aria-label="紫绿极光渐变" aria-pressed="false"></button><button class="swatch" style="--c:#e9c5c2;background:linear-gradient(145deg,#efb1ed,#ffd3a0)" data-theme="sunset" aria-label="金粉暮光渐变" aria-pressed="false"></button></div><button class="pill" id="replay" data-text="replay"></button><button class="pill primary" id="share" data-text="share"></button></div><p class="hint" data-text="hint"></p></footer></main>
+<div class="toast" id="toast" role="status"></div><script>
+// Original perspective-projected conical helix. All assets are generated locally.
+const $=s=>document.querySelector(s),canvas=$('#scene'),ctx=canvas.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 页面文案：修改下方引号内的文字，保存 HTML 后刷新。
+const PAGE_TEXT = Object.freeze({
+  title: 'Merry Christmas',
+  subtitle: '把整个星河，送给你',
+  greeting: '许你自由\n愿你无忧无虑',
+  pageTitle: '送你一棵星河圣诞树',
+  brand: 'A LITTLE CHRISTMAS',
+  eyebrow: 'A UNIVERSE OF WISHES',
+  side: 'MAY ALL YOUR WISHES SHINE',
+  hint: '拖动旋转 · 轻点洒落星光',
+  replay: '重播星光',
+  share: '分享祝福',
+  musicPlay: '播放音乐',
+  musicPause: '暂停音乐'
+});
+const params = new URLSearchParams(location.search);
+const palettes={dream:[217,193],aurora:[273,157],sunset:[24,300]};let palette=Object.hasOwn(palettes,params.get('color'))?params.get('color'):'dream';
+let width,height,cx,cy,scale,bgCanvas,stars=[],body=[],motes=[],rotation=0,dragRotation=0,elapsed=0,drawTime=0,previous=0,progress=0,lastProgress=0,pointerDown=false,lastX=0,downX=0,downY=0,toastTimer;
+let seed=241225;function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}const clamp=x=>Math.max(0,Math.min(1,x));
+function hue(u){const [a,b]=palettes[palette];return a+(b-a)*clamp((u-.13)/.70)}function color(u,l=80,a=1){return `hsla(${hue(u)},85%,${l}%,${a})`}
+const sprites=new Map();function sprite(h){h=Math.round(h/8)*8;if(sprites.has(h))return sprites.get(h);const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),r=g.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,`hsla(${h},85%,94%,1)`);r.addColorStop(.12,`hsla(${h},85%,84%,.85)`);r.addColorStop(.3,`hsla(${h},85%,75%,.25)`);r.addColorStop(1,`hsla(${h},85%,70%,0)`);g.fillStyle=r;g.fillRect(0,0,48,48);sprites.set(h,c);return c}
+const TREE_TURNS = 5.8;
+const TREE_RADIUS = 184;
+const TREE_HEIGHT = 440;
+function treeRadius(height) {
+  return TREE_RADIUS * Math.pow(1 - height, 1.08);
+}
+function helix(u) {
+  const angle = u * Math.PI * 2 * TREE_TURNS;
+  const r = treeRadius(u);
+  return {x:Math.cos(angle)*r, y:u*TREE_HEIGHT, z:Math.sin(angle)*r, u};
+}
+
+// The spiral is the brightest part of a continuous cone of stardust.
+let treeLayer, treeCtx, particleColors=[], cachedAngle=NaN;
+function spread() { return (random()+random()+random()-1.5)/1.5; }
+function makeTree() {
+  body=[];
+  const mobile=innerWidth<760, bandCount=mobile?3200:5200, fillCount=mobile?8500:14000;
+  for(let i=0;i<bandCount;i++) {
+    const u=1-Math.pow(1-random(),.68), q=helix(u), w=33*(1-.78*u);
+    body.push({x:q.x+spread()*w,y:q.y+spread()*(29-16*u),z:q.z+spread()*w,u,
+      size:.75+random()*1.15,alpha:.60+random()*.34,glint:random(),band:true,bright:random()<.11});
+  }
+  for(let i=0;i<fillCount;i++) {
+    const u=1-Math.pow(1-random(),.73), angle=random()*Math.PI*2;
+    const r=treeRadius(u)*Math.pow(random(),.27)*(.91+random()*.14);
+    body.push({x:Math.cos(angle)*r,y:u*TREE_HEIGHT,z:Math.sin(angle)*r,u,
+      size:.42+random()*.87,alpha:.23+random()*.37,phase:random()*6.28,bright:random()<.04});
+  }
+  for(let i=0;i<1250;i++) {
+    const r=222+(i%3)*36+spread()*18, angle=random()*Math.PI*2;
+    body.push({x:Math.cos(angle)*r,y:-11+spread()*4,z:Math.sin(angle)*r,u:0,
+      size:.42+random()*.68,alpha:.10+random()*.23,phase:random()*6.28});
+  }
+  body.sort((a,b)=>a.u-b.u);
+}
+function drawTreeParticles() {
+  if(progress<1 || cachedAngle!==rotation) {
+    treeCtx.clearRect(0,0,width,height);
+    if(progress>0) for(const b of body) {
+      if(b.u>progress) break;
+      const p=project(b.x,b.y,b.z);
+      const fade=progress===1?1:clamp((progress-b.u)*36+.12);
+      treeCtx.globalAlpha=b.alpha*fade*(p.depth<0?.82:1);
+      treeCtx.fillStyle=particleColors[Math.floor(b.u*255)][b.bright?2:b.band?1:0];
+      if((b.band && b.glint>.965)||(!b.band && b.phase>6.03)) {
+        const glowRadius=8*b.size*scale*p.p;
+        treeCtx.globalAlpha*=.48;
+        treeCtx.drawImage(sprite(hue(b.u)),p.x-glowRadius,p.y-glowRadius,2*glowRadius,2*glowRadius);
+        treeCtx.globalAlpha=b.alpha*fade;
+        treeCtx.fillStyle='#f7fdff';
+      }
+      treeCtx.beginPath();
+      treeCtx.arc(p.x,p.y,Math.max(.2,b.size*scale*p.p),0,Math.PI*2);
+      treeCtx.fill();
+    }
+    cachedAngle=progress===1?rotation:NaN;
+  }
+  ctx.globalAlpha=1;
+  ctx.drawImage(treeLayer,0,0,width,height);
+}
+function project(x,y,z){const co=Math.cos(rotation),si=Math.sin(rotation),px=x*co-z*si,pz=x*si+z*co,yy=y-205;const tilt=.29,depth=yy*Math.sin(tilt)+pz*Math.cos(tilt),p=1000/(1000-depth);return{x:cx+px*p*scale,y:cy+(-yy*Math.cos(tilt)+pz*Math.sin(tilt))*p*scale,p,depth}}
+
+// A rotating nebula and a volume of stars, projected from 3D independently of the tree.
+let skySize=0;
+function resize(){cachedAngle=NaN;width=innerWidth;height=innerHeight;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);treeLayer=document.createElement('canvas');const tdpr=Math.min(dpr,1.5);treeLayer.width=Math.round(width*tdpr);treeLayer.height=Math.round(height*tdpr);treeCtx=treeLayer.getContext('2d');treeCtx.setTransform(tdpr,0,0,tdpr,0,0);const mobile=width<760;scale=mobile?Math.min(width*.86/460,height*.44/470):Math.min(height*.78/550,width*.57/530);cx=width*(mobile?.5:.64);cy=height*(mobile?.515:.52);skySize=Math.ceil(Math.hypot(width,height));bgCanvas=document.createElement('canvas');const bdpr=Math.min(dpr,1.25);bgCanvas.width=bgCanvas.height=Math.ceil(skySize*bdpr);const b=bgCanvas.getContext('2d');b.scale(bdpr,bdpr);const bg=b.createLinearGradient(0,0,skySize*.2,skySize);bg.addColorStop(0,'#0a1a36');bg.addColorStop(.43,'#060e20');bg.addColorStop(.78,'#081e40');bg.addColorStop(1,'#050f27');b.fillStyle=bg;b.fillRect(0,0,skySize,skySize);for(const [x,y,r,c]of[[.70,.21,.57,'#247cc033'],[.22,.59,.44,'#3151ad20'],[.84,.75,.42,'#539af32c']]){const n=b.createRadialGradient(skySize*x,skySize*y,0,skySize*x,skySize*y,skySize*r);n.addColorStop(0,c);n.addColorStop(1,'#00000000');b.fillStyle=n;b.fillRect(0,0,skySize,skySize)}stars=[];const count=mobile?2200:4600;for(let i=0;i<count;i++){stars.push({x:(random()-.5)*2.8,y:(random()-.5)*2.8,z:(random()-.5)*2.5,r:.38+Math.pow(random(),2.65)*1.68,phase:random()*6.28,alpha:.39+random()*.58,h:192+random()*40})}}
+function skyProject(s,t){const yaw=t*.022,roll=t*.017,co=Math.cos(yaw),si=Math.sin(yaw),x=s.x*co+s.z*si,z=-s.x*si+s.z*co,y=s.y+Math.sin(t*.18+s.phase)*.022,xx=x+Math.sin(t*.13+s.phase)*.018,cr=Math.cos(roll),sr=Math.sin(roll),p=3.5/(3.5+z);return{x:width/2+(xx*cr-y*sr)*skySize*.43*p,y:height/2+(xx*sr+y*cr)*skySize*.43*p,p,z}}
+function drawSky(t){const st=reduced?0:t;ctx.save();ctx.translate(width/2,height/2);ctx.rotate(st*.017);ctx.drawImage(bgCanvas,-skySize/2,-skySize/2,skySize,skySize);ctx.restore();ctx.globalCompositeOperation='lighter';for(let i=0;i<stars.length;i++){const s=stars[i],p=skyProject(s,st);if(p.x<-30||p.x>width+30||p.y<-30||p.y>height+30)continue;const twinkle=reduced?1:.82+.18*Math.sin(t*(.73+s.r*.25)+s.phase),r=s.r*p.p,alpha=s.alpha*twinkle*(p.z>0?.79:1);dot(p.x,p.y,r,p.z<-.2?'#f0faff':'#c8e5ff',alpha);if(s.r>1.57&&p.z<.16){ctx.globalAlpha=alpha*.39;const halo=r*4.7;ctx.drawImage(sprite(s.h),p.x-halo,p.y-halo,halo*2,halo*2)}if(s.r>1.7&&p.z<-.25){ctx.globalAlpha=alpha*.38;ctx.strokeStyle='#d5f4ff';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x-r*3,p.y);ctx.lineTo(p.x+r*3,p.y);ctx.moveTo(p.x,p.y-r*3);ctx.lineTo(p.x,p.y+r*3);ctx.stroke()}}}
+function dot(x,y,r,fill,alpha){ctx.globalAlpha=clamp(alpha);ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,Math.max(.15,r),0,7);ctx.fill()}
+function emit(u,count=12){const p=helix(u);count=Math.max(1,Math.round(count*(.25+.75*(1-u))));for(let i=0;i<count;i++){const a=random()*Math.PI*2,s=11+random()*28;motes.push({x:p.x+(random()-.5)*18,y:p.y+(random()-.5)*16,z:p.z+(random()-.5)*18,vx:Math.cos(a)*s,vy:random()*12-6,vz:Math.sin(a)*s,life:2.5+random()*2.8,max:5.3,u,size:1.8+random()*2.5})}if(motes.length>3600)motes.splice(0,motes.length-3600)}
+// Two edges of a twisted translucent strip are projected independently.
+function ribbonEdges(u) {
+  const q=helix(u), angle=u*Math.PI*2*TREE_TURNS, halfWidth=6.8-3.4*u;
+  const twist=.85*Math.sin(angle*.62+.5), radial=halfWidth*Math.sin(twist);
+  return [-1,1].map(side=>project(q.x+side*radial*Math.cos(angle),q.y+side*halfWidth*Math.cos(twist),q.z+side*radial*Math.sin(angle)));
+}
+function drawRibbon(front) {
+  if(progress<=0)return;
+  let prev=ribbonEdges(0);
+  for(let i=1;i<=Math.ceil(progress*520);i++){
+    const u=Math.min(progress,i/520),next=ribbonEdges(u);
+    const facing=Math.sin(u*Math.PI*2*TREE_TURNS+rotation);
+    if((facing>=0)===front){
+      ctx.globalAlpha=front?.49:.27;
+      ctx.fillStyle=front?'#c5e7ff':'#709ed0';
+      ctx.beginPath();ctx.moveTo(prev[0].x,prev[0].y);ctx.lineTo(next[0].x,next[0].y);
+      ctx.lineTo(next[1].x,next[1].y);ctx.lineTo(prev[1].x,prev[1].y);ctx.closePath();ctx.fill();
+      for(let j=0;j<2;j++){ctx.lineWidth=(j?.72:1.18)*scale;ctx.strokeStyle=j?'#b7ddff':'#fcffff';ctx.beginPath();ctx.moveTo(prev[j].x,prev[j].y);ctx.lineTo(next[j].x,next[j].y);ctx.stroke()}
+    }
+    prev=next;
+  }
+}
+const satellites=Array.from({length:1600},()=>({u:Math.pow(random(),1.35)*.94,a:random()*Math.PI*2,d:10+Math.pow(random(),1.5)*75,k:random(),f:random()*6.28}));
+function drawSurroundingDust(t){
+  for(const s of satellites){
+    if(s.u>progress)continue;
+    const a=s.a+t*.035,r=treeRadius(s.u)+s.d;
+    const p=project(r*Math.cos(a),s.u*TREE_HEIGHT+Math.sin(t*.36+s.f)*4,r*Math.sin(a));
+    const size=(.35+1.05*s.k)*scale*p.p;
+    ctx.globalAlpha=(.26+.65*s.k)*(.75+.25*Math.sin(t+s.f));ctx.fillStyle='#e9f9ff';
+    ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
+    if(s.k>.94){
+      const h=size*(s.k>.985?11:5);ctx.drawImage(sprite(204),p.x-h,p.y-h,h*2,h*2);
+      if(s.k>.985){ctx.strokeStyle='#e0f7ff';ctx.lineWidth=.65*scale;ctx.beginPath();ctx.moveTo(p.x-h*.6,p.y);ctx.lineTo(p.x+h*.6,p.y);ctx.moveTo(p.x,p.y-h);ctx.lineTo(p.x,p.y+h);ctx.stroke()}
+    }
+  }
+}
+function drawStar(t,alpha){
+  if(alpha<=0)return;
+  const p=project(0,464,0),r=28*scale;
+  ctx.save();ctx.translate(p.x,p.y);ctx.globalAlpha=alpha;ctx.drawImage(sprite(208),-r*4,-r*4,r*8,r*8);
+  const vertices=Array.from({length:10},(_,i)=>{const a=(i-2.5)*Math.PI/5,rad=i%2?r*.48:r;return [Math.cos(a)*rad,Math.sin(a)*rad]});
+  ctx.globalCompositeOperation='source-over';ctx.shadowBlur=r*.38;ctx.shadowColor='#b6e7ff';
+  ctx.beginPath();vertices.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle='#ebfaff';ctx.fill();ctx.strokeStyle='#ffffff';ctx.lineWidth=1.5*scale;ctx.stroke();ctx.shadowBlur=0;
+  const shades=['#ecfbff','#a0cbeb','#deefff','#8bbce2','#e7fbff','#b7d9ef','#fbffff','#aecce1','#f3ffff','#bedef6'];
+  vertices.forEach((v,i)=>{const n=vertices[(i+1)%10];ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(v[0]*.94,v[1]*.94);ctx.lineTo(n[0]*.94,n[1]*.94);ctx.closePath();ctx.fillStyle=shades[i];ctx.fill()});ctx.restore();
+}
+function draw(now){const dt=Math.min((now-(previous||now))/1000,.08);previous=now;if(document.hidden){requestAnimationFrame(draw);return}elapsed+=dt;drawTime+=dt;rotation=dragRotation;progress=reduced?1:clamp((drawTime-.65)/11);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';drawSky(elapsed);ctx.globalCompositeOperation='lighter';
+// A true reveal threshold: no upper part of the tree is drawn before the pen arrives.
+// Soft light scattered inside the cone and at its base.
+ctx.save();
+for(let i=0;i<12&&i/12<progress;i++){
+  const u=i/12, center=project(0,u*TREE_HEIGHT,0), radius=treeRadius(u)*scale*1.16+4;
+  ctx.globalAlpha=.11*clamp((progress-u)*14);
+  ctx.drawImage(sprite(hue(u)),center.x-radius,center.y-radius,radius*2,radius*2);
+}
+if(progress>0){const foot=project(0,-12,0);ctx.globalAlpha=.52*clamp(progress*5);
+ctx.drawImage(sprite(207),foot.x-190*scale,foot.y-32*scale,380*scale,64*scale)}
+ctx.restore();drawRibbon(false);drawTreeParticles();drawRibbon(true);drawSurroundingDust(reduced?0:elapsed);
+
+if(!reduced&&progress>0){if(progress<.955){const taper=clamp((.955-progress)/.22);emit(progress,Math.ceil(dt*900*taper*taper))}else if(progress===1&&Math.random()<dt*12)emit(random()*.76,8)}
+for(let i=motes.length-1;i>=0;i--){const m=motes[i];m.life-=dt*(m.u>.78&&progress>.94?3:1);m.x+=m.vx*dt;m.y+=m.vy*dt;m.z+=m.vz*dt;if(m.life<=0){motes.splice(i,1);continue}const p=project(m.x,m.y,m.z),alpha=Math.min(1,m.life)*.45,r=m.size*scale*p.p*2.7;ctx.globalAlpha=alpha;ctx.drawImage(sprite(hue(m.u)+(i%5-2)*15),p.x-r,p.y-r,r*2,r*2);dot(p.x,p.y,m.size*.38*scale,color(m.u,90),alpha*.8)}
+if(progress>0&&progress<1){const q=helix(progress),p=project(q.x,q.y,q.z),r=22*scale;ctx.globalAlpha=.85;ctx.drawImage(sprite(hue(progress)),p.x-r,p.y-r,r*2,r*2);dot(p.x,p.y,2.2*scale,'#fff6f7',1)}
+drawStar(elapsed,reduced?1:clamp((drawTime-11.9)/1.65));ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';lastProgress=progress;requestAnimationFrame(draw)}
+function replay(){drawTime=0;progress=0;motes=[]}$('#replay').onclick=replay;
+canvas.addEventListener('pointerdown',e=>{pointerDown=true;lastX=downX=e.clientX;downY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(pointerDown){dragRotation+=(e.clientX-lastX)*.008;lastX=e.clientX}});canvas.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)<9){for(let i=0;i<6;i++)emit(random(),15)}pointerDown=false});canvas.addEventListener('pointercancel',()=>pointerDown=false);
+function renderText(){document.querySelectorAll('[data-text]').forEach(el=>{const text=PAGE_TEXT[el.dataset.text];el.textContent=text;el.hidden=text===''});document.title=PAGE_TEXT.pageTitle;$('#music').title=PAGE_TEXT[musicOn?'musicPause':'musicPlay'];$('#music').setAttribute('aria-label',$('#music').title)}
+function setPalette(v){palette=v;cachedAngle=NaN;particleColors=Array.from({length:256},(_,i)=>[color(i/255,76),color(i/255,88),color(i/255,96)]);document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===v)))}document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>setPalette(b.dataset.theme));
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3000)}
+$('#share').onclick=async()=>{const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('color',palette);if(location.protocol==='file:'){toast('本地网页需发布后才能分享链接');return}try{if(navigator.share)await navigator.share({title:PAGE_TEXT.pageTitle,url:url.href});else{await navigator.clipboard.writeText(url.href);toast('链接已复制')}}catch(e){if(e.name!=='AbortError'){try{await navigator.clipboard.writeText(url.href);toast('链接已复制')}catch{window.prompt('复制专属链接',url.href)}}}};
+// A quiet original music-box melody, synthesized only after a user gesture.
+let audio,audioTimer,musicOn=false,noteIndex=0;const melody=[76,79,83,81,79,74,76,71,74,78,81,79,76,74,72,71,76,79,84,83,79,76,74,72,74,79,78,74,71,72,74,67];
+function playNote(){if(!audio||audio.state!=='running'||document.hidden)return;const at=audio.currentTime,note=melody[noteIndex++%melody.length];for(const [ratio,gain]of[[1,.12],[2,.025],[3,.008]]){const osc=audio.createOscillator(),env=audio.createGain();osc.type='sine';osc.frequency.value=440*Math.pow(2,(note-69)/12)*ratio;env.gain.setValueAtTime(0,at);env.gain.linearRampToValueAtTime(gain,at+.012);env.gain.exponentialRampToValueAtTime(.0001,at+1.6);osc.connect(env);env.connect(audio.destination);osc.start(at);osc.stop(at+1.7)}}
+$('#music').onclick=async()=>{try{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(musicOn){clearInterval(audioTimer);await audio.suspend();musicOn=false}else{await audio.resume();musicOn=true;playNote();audioTimer=setInterval(playNote,460)}$('#music').setAttribute('aria-pressed',String(musicOn));renderText()}catch{toast('当前浏览器暂不支持音乐播放')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&audio&&musicOn)audio.suspend();else if(audio&&musicOn)audio.resume().catch(()=>{})});addEventListener('resize',resize);makeTree();resize();setPalette(palette);renderText();requestAnimationFrame(draw);
+
+
+
+</script></body></html>
